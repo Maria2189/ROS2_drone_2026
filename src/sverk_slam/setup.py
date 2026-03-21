@@ -30,11 +30,11 @@ setup(
     entry_points={
         'console_scripts': [
             # ros2 run sverk_slam slam_node
-            'slam_node      = sverk_slam.slam_ros_node:main',
+            'slam_node = sverk_slam.slam_ros_node:main',
             # ros2 run sverk_slam yolo_node
-            'yolo_node      = sverk_slam.yolo_ros_node:main',
+            'yolo_node = sverk_slam.yolo_ros_node:main',
             # ros2 run sverk_slam mission   ← основной запуск
-            'mission        = sverk_slam.full_mission:main',
+            'mission = sverk_slam.full_mission:main',
         ],
     },
 )
