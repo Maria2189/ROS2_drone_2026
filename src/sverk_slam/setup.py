@@ -35,6 +35,7 @@ setup(
             'yolo_node = sverk_slam.yolo_ros_node:main',
             # ros2 run sverk_slam mission   ← основной запуск
             'mission = sverk_slam.full_mission:main',
+            'music_node = sverk_slam.yolo_ros_node:main',
         ],
     },
 )
