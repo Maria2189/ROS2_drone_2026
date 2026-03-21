@@ -22,7 +22,9 @@ setup(
     license="MIT",
     tests_require=["pytest"],
     entry_points={
-        "console_scripts": [],
+        "console_scripts": [
+            "simple_takeoff_land = sverk_interfaces.examples.simple_takeoff_land:main",
+        ],
     },
 )
 
