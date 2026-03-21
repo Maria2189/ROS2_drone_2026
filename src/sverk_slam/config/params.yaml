@@ -19,11 +19,11 @@ yolo_node:
     # Скачать HEF для Hailo 8L (выполнить на RPi5):
     #   wget https://hailo-model-zoo.s3.amazonaws.com/ModelZoo/Compiled/v2.14.0/hailo8l/yolov8n.hef
     #   cp yolov8n.hef ~/sverk_ws/src/sverk_slam/models/
-    model_path:      'models/yolov8n.hef'
-    device:          'hailo'   # 'cpu' | 'hailo'
+    model_path:      'models/yolov8n.pt'
+    device:          'cpu'   # 'cpu' | 'hailo'
     conf_thresh:     0.45
     iou_nms:         0.45      # только для CPU, Hailo NMS встроен в HEF
-    max_fps:         15.0      # Hailo 8L держит 15+ FPS на YOLOv8n
+    max_fps:         5.0      # Hailo 8L держит 15+ FPS на YOLOv8n
     cheb_orange_iou: 0.10
     image_topic:     '/camera_1/image_raw'
 
