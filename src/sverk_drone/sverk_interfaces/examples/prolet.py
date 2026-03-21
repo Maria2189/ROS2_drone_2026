@@ -32,7 +32,7 @@ try:
         y=0.0,
         z=0.75,
         yaw=0.0,
-        speed=0.5,
+        speed=0.35,
         frame_id="body",
         auto_arm=True
     )
@@ -46,7 +46,7 @@ try:
         y=0.0,
         z=0.0,
         yaw=0.0,
-        speed=0.5,
+        speed=0.35,
         frame_id="body",
         auto_arm=False
     )
