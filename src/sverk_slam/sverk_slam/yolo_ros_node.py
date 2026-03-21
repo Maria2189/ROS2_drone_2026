@@ -139,6 +139,8 @@ def _classify_detections(
             result.append(new_orange)
             matched_orange_idx.add(best_oi)
         else:
+            # Orange не найден в первом проходе — помечаем bear для второго прохода
+            bear['_needs_crop_check'] = True
             result.append(bear)
 
     # Оставшиеся oranges без пары
@@ -147,6 +149,59 @@ def _classify_detections(
             result.append(orange)
 
     return result
+
+
+def _crop_check_bears(
+    result: List[Dict],
+    frame: np.ndarray,
+    model,
+    crop_conf: float = 0.15,
+) -> List[Dict]:
+    """
+    Второй проход: для bear-детекций без апельсина кропаем bbox
+    и запускаем инференс заново с низким порогом conf только для orange (49).
+    Если апельсин найден внутри кропа — переименовываем в cheb_orange.
+    """
+    h, w = frame.shape[:2]
+    out = []
+    for d in result:
+        if not d.pop('_needs_crop_check', False):
+            out.append(d)
+            continue
+
+        x1, y1, x2, y2 = (int(v) for v in d['_xyxy'])
+        # Небольшой отступ чтобы не срезать края
+        pad = 10
+        cx1 = max(0, x1 - pad)
+        cy1 = max(0, y1 - pad)
+        cx2 = min(w, x2 + pad)
+        cy2 = min(h, y2 + pad)
+        crop = frame[cy1:cy2, cx1:cx2]
+
+        if crop.size == 0:
+            out.append(d)
+            continue
+
+        try:
+            crop_results = model(
+                crop,
+                conf=crop_conf,
+                classes=[49],   # только orange
+                verbose=False,
+            )[0]
+        except Exception:
+            out.append(d)
+            continue
+
+        if len(crop_results.boxes) > 0:
+            # Апельсин найден внутри кропа — это cheb_orange
+            new_bear = dict(d)
+            new_bear['class'] = 'cheb_orange'
+            out.append(new_bear)
+        else:
+            out.append(d)
+
+    return out
 
 
 # ──────────────────────────────────────────────────────────────
@@ -261,8 +316,11 @@ class YoloNode(Node):
                 '_xyxy': xyxy,   # временное поле, удалим ниже
             })
 
-        # ── переклассификация cheb_orange ──────────────────────
+        # ── переклассификация cheb_orange (1й проход: IoU/inside) ──
         detections = _classify_detections(raw, self._cheb_iou)
+
+        # ── 2й проход: кроп bear-боксов без найденного апельсина ──
+        detections = _crop_check_bears(detections, frame, self._model)
 
         # ── публикация JSON (без _xyxy) ────────────────────────
         pub_list = [{k: v for k, v in d.items() if k != '_xyxy'}
