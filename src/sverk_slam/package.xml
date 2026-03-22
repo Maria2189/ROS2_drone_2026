@@ -6,6 +6,7 @@
     SLAM + frontier exploration + YOLO object detection для дрона Сверх.
     Строит 2D occupancy grid по forward ToF, исследует лабиринт методом
     frontier-based exploration, детектирует апельсин/Чебурашку через YOLOv8n COCO.
+    Логгирует детекции с timestamp и фото.
   </description>
 
   <maintainer email="team@sverk.tech">sverk_team</maintainer>
@@ -28,8 +29,10 @@
   <exec_depend>offboard_control</exec_depend>
   <exec_depend>sverk_interfaces</exec_depend>
 
-  <!-- Python-библиотеки (pip) -->
-  <!-- numpy, opencv-python, ultralytics — устанавливаются через pip -->
+  <!-- Python-библиотеки (pip):
+       numpy, opencv-python, ultralytics — устанавливаются через pip
+       pip install numpy opencv-python ultralytics
+  -->
 
   <export>
     <build_type>ament_python</build_type>

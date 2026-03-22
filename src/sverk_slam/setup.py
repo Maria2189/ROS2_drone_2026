@@ -19,18 +19,21 @@ setup(
         # Конфиги
         (os.path.join('share', package_name, 'config'),
             glob('config/*.yaml')),
+        # Модели YOLO
+        (os.path.join('share', package_name, 'models'),
+            glob('models/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='sverk_team',
     maintainer_email='team@sverk.tech',
-    description='SLAM + YOLO для дрона Сверх',
+    description='SLAM + YOLO + ArUco для дрона Сверх',
     license='MIT',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            # ros2 run sverk_slam yolo_node
-            'yolo_node = sverk_slam.yolo_ros_node:main',
+            'yolo_node        = sverk_slam.yolo_ros_node:main',
+            'yolo_logger_node = sverk_slam.yolo_logger_node:main',
         ],
     },
 )
