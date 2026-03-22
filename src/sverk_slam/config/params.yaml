@@ -13,7 +13,7 @@ yolo_node:
     model_path:      'models/yolov8n.pt'
     device:          'cpu'   # 'cpu' | 'hailo'
     conf_thresh:     0.35
-    iou_nms:         0.45      # только для CPU, Hailo NMS встроен в HEF
+    iou_nms:         0.4      # только для CPU, Hailo NMS встроен в HEF
     max_fps:         10.0     
-    cheb_orange_iou: 0.15
+    cheb_orange_iou: 0.1
     image_topic:     '/camera_1/image_raw'
