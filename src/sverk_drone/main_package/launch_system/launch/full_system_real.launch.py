@@ -19,8 +19,8 @@ def generate_launch_description():
 
     # ===== ПАРАМЕТРЫ КАМЕРЫ =====
     CAMERA_SENSOR = 'ov5647'          # Модель сенсора
-    CAMERA_WIDTH = 320                # Ширина изображения
-    CAMERA_HEIGHT = 240               # Высота изображения
+    CAMERA_WIDTH = 640                # Ширина изображения
+    CAMERA_HEIGHT = 480               # Высота изображения
     CAMERA_FPS = 25                   # Желаемый FPS
     CAMERA_ID = 1                     # ID камеры (для multi-camera)
     IMAGE_TOPIC = f'/camera_{CAMERA_ID}/image_raw'          # Топик с изображением

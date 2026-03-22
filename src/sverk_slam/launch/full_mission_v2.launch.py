@@ -91,9 +91,9 @@ def generate_launch_description():
         name='yolo_node',
         output='screen',
         parameters=[cfg, {
-            'model_path':  model,
-            'conf_thresh': conf,
-            'device':      device,
+            'log_dir':        LaunchConfiguration('log_dir'),
+            'classes_filter': LaunchConfiguration('classes_filter'),
+            'min_conf':       LaunchConfiguration('min_conf_log'),
         }],
         emulate_tty=True,
     )

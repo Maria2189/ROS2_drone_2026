@@ -12,8 +12,8 @@ yolo_node:
     #   cp yolov8n.hef ~/sverk_ws/src/sverk_slam/models/
     model_path:      'models/yolov8n.pt'
     device:          'cpu'   # 'cpu' | 'hailo'
-    conf_thresh:     0.45
+    conf_thresh:     0.35
     iou_nms:         0.45      # только для CPU, Hailo NMS встроен в HEF
-    max_fps:         5.0      # Hailo 8L держит 15+ FPS на YOLOv8n
+    max_fps:         10.0     
     cheb_orange_iou: 0.10
-    image_topic:     '/camera_1/image_raw'
+    image_topic:     '/yolo/image_debug'
