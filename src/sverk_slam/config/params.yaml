@@ -2,15 +2,6 @@
 # Все настраиваемые параметры пакета.
 # Загружаются launch-файлом.
 
-slam_node:
-  ros__parameters:
-    cell_m:        0.10      # метров на клетку карты
-    map_width_m:   6.0       # ширина карты, м
-    map_height_m:  6.0       # высота карты, м
-    max_range_m:   2.5       # максимальная дальность ToF
-    telem_hz:      10.0      # частота запроса телеметрии
-    publish_hz:    5.0       # частота публикации карты
-
 yolo_node:
   ros__parameters:
     # Hailo 8L: .hef файл + device: 'hailo'
@@ -26,18 +17,3 @@ yolo_node:
     max_fps:         5.0      # Hailo 8L держит 15+ FPS на YOLOv8n
     cheb_orange_iou: 0.10
     image_topic:     '/camera_1/image_raw'
-
-full_mission:
-  ros__parameters:
-    fly_height_m:     0.8    # рабочая высота
-    cruise_speed:     0.4    # скорость к frontier, м/с
-    scan_steps:       8      # шагов разворота на 360°
-    scan_pause_s:     0.8    # с ожидания на каждом шаге
-    nav_tolerance_m:  0.25   # допуск прибытия
-    nav_timeout_s:    30.0   # таймаут navigate_wait
-    frontier_min_d_m: 0.30   # минимальное расстояние до frontier
-    max_explore_min:  6.0    # максимальное время миссии
-    log_conf_thresh:  0.55   # минимальная уверенность для записи в журнал
-    obj_dedup_dist_m: 0.60   # дедупликация объектов в журнале
-    wall_margin_m:    0.35   # отступ от стены при планировании пути
-    cam_hfov_deg:     62.0   # горизонтальное поле зрения камеры OV5647
