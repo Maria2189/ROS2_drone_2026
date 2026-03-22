@@ -1,10 +1,10 @@
 import time
 import sverk_interfaces
 
-ALTITUDE = 1.0
-SPEED = 0.4
-TOLERANCE = 0.20
-TIMEOUT = 40.0
+ALTITUDE = 0.4
+SPEED = 0.1
+TOLERANCE = 0.15
+TIMEOUT = 80.0
 PAUSE_BETWEEN_POINTS = 1.0
 
 MARKERS = {
