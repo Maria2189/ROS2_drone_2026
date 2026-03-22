@@ -10,7 +10,7 @@ import sverk_interfaces
 from aruco_det_loc.msg import MarkerArray
 
 
-ALTITUDE = 0.5
+ALTITUDE = 0.65
 SPEED = 0.15
 TOLERANCE = 0.15
 TIMEOUT = 60.0
