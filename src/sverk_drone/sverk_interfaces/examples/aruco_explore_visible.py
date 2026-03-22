@@ -10,10 +10,10 @@ import sverk_interfaces
 from aruco_det_loc.msg import MarkerArray
 
 
-ALTITUDE = 0.5
+ALTITUDE = 0.4
 SPEED = 0.15
 TOLERANCE = 0.15
-TIMEOUT = 60.0
+TIMEOUT = 80.0
 
 # Если дрон ближе этого радиуса к маркеру, считаем маркер "пройденным"
 VISIT_RADIUS = 0.35
