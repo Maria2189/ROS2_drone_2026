@@ -10,7 +10,7 @@ import sverk_interfaces
 from aruco_det_loc.msg import MarkerArray
 
 
-ALTITUDE = 0.65
+ALTITUDE = 0.5
 SPEED = 0.15
 TOLERANCE = 0.15
 TIMEOUT = 80.0
@@ -19,7 +19,7 @@ TIMEOUT = 80.0
 VISIT_RADIUS = 0.35
 
 # Сколько секунд считаем детекцию "свежей"
-VISIBLE_TIMEOUT = 0.7
+VISIBLE_TIMEOUT = 0.01
 
 # Обзор по yaw, если не видно новых меток
 SCAN_YAW_STEP = math.radians(45.0)
