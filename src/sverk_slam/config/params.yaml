@@ -15,5 +15,5 @@ yolo_node:
     conf_thresh:     0.35
     iou_nms:         0.45      # только для CPU, Hailo NMS встроен в HEF
     max_fps:         10.0     
-    cheb_orange_iou: 0.10
+    cheb_orange_iou: 0.15
     image_topic:     '/camera_1/image_raw'
