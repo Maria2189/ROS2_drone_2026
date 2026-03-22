@@ -6,8 +6,7 @@
     SLAM + frontier exploration + YOLO object detection для дрона Сверх.
     Строит 2D occupancy grid по forward ToF, исследует лабиринт методом
     frontier-based exploration, детектирует апельсин/Чебурашку через YOLOv8n COCO.
-    Логгирует детекции с timestamp и фото. Публикует координаты по ArUco.
-    Исправляет дисторсию рыбьего глаза.
+    Логгирует детекции с timestamp и фото.
   </description>
 
   <maintainer email="team@sverk.tech">sverk_team</maintainer>
@@ -24,9 +23,6 @@
   <exec_depend>nav_msgs</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>cv_bridge</exec_depend>
-
-  <!-- ArUco — нужен для aruco_coord_publisher_node -->
-  <exec_depend>aruco_det_loc</exec_depend>
 
   <!-- Сверх-пакеты -->
   <exec_depend>offboard_interfaces</exec_depend>

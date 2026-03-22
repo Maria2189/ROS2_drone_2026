@@ -32,14 +32,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            # YOLO-детектор
-            'yolo_node             = sverk_slam.yolo_ros_node:main',
-            # Логгирование детекций (timestamp + фото)
-            'yolo_logger_node      = sverk_slam.yolo_logger_node:main',
-            # Координаты дрона по ArUco-меткам
-            'aruco_coord_publisher = sverk_slam.aruco_coord_publisher_node:main',
-            # Исправление рыбьего глаза
-            'fisheye_undistort     = sverk_slam.fisheye_undistort_node:main',
+            'yolo_node        = sverk_slam.yolo_ros_node:main',
+            'yolo_logger_node = sverk_slam.yolo_logger_node:main',
         ],
     },
 )
