@@ -34,6 +34,8 @@ setup(
         'console_scripts': [
             'yolo_node        = sverk_slam.yolo_ros_node:main',
             'yolo_logger_node = sverk_slam.yolo_logger_node:main',
+            'maze_navigator = sverk_slam.maze_navigator:main',
         ],
     },
+    
 )
