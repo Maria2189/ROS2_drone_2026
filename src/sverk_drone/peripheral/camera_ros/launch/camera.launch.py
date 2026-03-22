@@ -64,7 +64,7 @@ def generate_launch_description():
     ld_items = [
         DeclareLaunchArgument('sensor', default_value='ov5647'),
         DeclareLaunchArgument('width', default_value='640'),
-        DeclareLaunchArgument('height', default_value='320'),
+        DeclareLaunchArgument('height', default_value='480'),
         DeclareLaunchArgument('fps', default_value='25'),
         DeclareLaunchArgument('camera', default_value='0'),
         DeclareLaunchArgument('camera_id', default_value=LaunchConfiguration('camera')),
