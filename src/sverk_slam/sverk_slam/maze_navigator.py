@@ -54,8 +54,8 @@ import sverk_interfaces
 # Параметры полёта
 # ──────────────────────────────────────────────────────────────────────────────
 
-ALTITUDE   = 0.65    # рабочая высота, м
-SPEED      = 0.3    # скорость навигации, м/с (не более 1.0 по регламенту)
+ALTITUDE   = 0.6    # рабочая высота, м
+SPEED      = 0.2    # скорость навигации, м/с (не более 1.0 по регламенту)
 TOLERANCE  = 0.12   # допуск прихода в точку, м
 TIMEOUT    = 60.0   # таймаут одного движения, с
 
@@ -224,6 +224,8 @@ def navigate(drone, x: float, y: float, z: float, yaw: float) -> bool:
             tolerance=TOLERANCE,
             timeout=TIMEOUT,
         )
+        print(f"  [pause] Пауза 10 с после прибытия в ({x:.2f}, {y:.2f})...")
+        time.sleep(10.0)
         return True
     except TimeoutError:
         print(f"  [WARN] Таймаут при движении в ({x:.2f}, {y:.2f}). Продолжаем маршрут.")
@@ -237,6 +239,8 @@ def navigate(drone, x: float, y: float, z: float, yaw: float) -> bool:
                 speed=SPEED, frame_id="map",
                 auto_arm=True, tolerance=TOLERANCE, timeout=TIMEOUT,
             )
+            print(f"  [pause] Пауза 10 с после прибытия в ({x:.2f}, {y:.2f})...")
+            time.sleep(10.0)
             return True
         except (TimeoutError, RuntimeError) as e2:
             print(f"  [WARN] Повтор не удался: {e2}. Продолжаем маршрут.")
